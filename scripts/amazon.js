@@ -55,7 +55,6 @@ products.forEach((product) => {
     </div>
   `
 });
-
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
@@ -76,7 +75,13 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
         productId,
         productName,
         quantity: 1
-    });
+      });
     }
+
+    let totalItemsInCart = 0;
+    cart.forEach((product) => {
+      totalItemsInCart += product.quantity;
+    });
+    document.querySelector('.js-cart-quantity').innerText = totalItemsInCart;
   });
 });
