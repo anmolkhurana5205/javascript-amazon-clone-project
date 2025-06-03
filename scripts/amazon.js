@@ -72,9 +72,9 @@ const addedMessageTimeOutIds = {};
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
 
-    const {productId, productName} = button.dataset;
+    const {productId} = button.dataset;
     
-    maintainingDuplicateItemQuantity(productId, productName);
+    maintainingDuplicateItemQuantity(productId);
     showingTotalCartQuantity();
 
     const addedMessageDiv = document.querySelector(`.js-added-to-cart-${productId}`);
