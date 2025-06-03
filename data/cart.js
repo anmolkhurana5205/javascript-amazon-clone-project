@@ -26,3 +26,11 @@ export function maintainingDuplicateItemQuantity(productId) {
   }
   console.log(cart);
 }
+
+export function showingTotalCartQuantity() {
+  let totalItemsInCart = 0;
+  cart.forEach((cartItem) => {
+    totalItemsInCart += cartItem.quantity;
+  });
+  document.querySelector('.js-return-to-home-link').innerText = `${totalItemsInCart} items`;
+}

@@ -1,19 +1,19 @@
-import { cart } from "../data/cart.js";
+import { cart, showingTotalCartQuantity } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money-format.js";
 
-let cartSummaryHtml = '';
-cart.forEach((cartItem) => {
+function renderingCartItems() {
+  let cartSummaryHtml = '';
+  cart.forEach((cartItem) => {
 
-  let matchingProduct;
+    let matchingProduct;
+    products.forEach((product) => {
+      if (cartItem.productId === product.id) {
+        matchingProduct = product;
+      }
+    });
 
-  products.forEach((product) => {
-    if (cartItem.productId === product.id) {
-      matchingProduct = product;
-    }
-  });
-
-  cartSummaryHtml += `
+    cartSummaryHtml += `
   <div class="cart-item-container">
     <div class="delivery-date">
       Delivery date: Tuesday, June 21
@@ -37,7 +37,7 @@ cart.forEach((cartItem) => {
           <span class="update-quantity-link link-primary">
             Update
           </span>
-          <span class="delete-quantity-link link-primary">
+          <span data-product-id="${matchingProduct.id}" class="delete-quantity-link link-primary js-delete-link">
             Delete
           </span>
         </div>
@@ -89,6 +89,26 @@ cart.forEach((cartItem) => {
       </div>
     </div>
   </div>`;
-});
+  });
+  document.querySelector('.js-order-summary').innerHTML = cartSummaryHtml;
 
-document.querySelector('.js-order-summary').innerHTML = cartSummaryHtml;
+  document.querySelectorAll('.js-delete-link').forEach((dltLink) => {
+    dltLink.addEventListener('click', () => {
+      const { productId } = dltLink.dataset;
+      let matchingItem;
+      cart.forEach((cartItem) => {
+        if (cartItem.productId === productId) {
+          matchingItem = cartItem;
+        }
+      });
+      let index = cart.indexOf(matchingItem);
+      cart.splice(index, 1);
+
+      showingTotalCartQuantity();
+      renderingCartItems();
+    });
+  });
+}
+
+renderingCartItems();
+showingTotalCartQuantity();
