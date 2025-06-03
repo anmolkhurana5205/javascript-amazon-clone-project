@@ -1,3 +1,6 @@
+import { cart, maintainingDuplicateItemQuantity } from "../data/cart.js";
+import { products } from "../data/products.js";
+
 let productsHTML = '';
 
 products.forEach((product) => {
@@ -57,37 +60,22 @@ products.forEach((product) => {
 });
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-const addedMessageTimeOutIds = {};
+function showingTotalCartQuantity() {
+  let totalItemsInCart = 0;
+  cart.forEach((product) => {
+    totalItemsInCart += product.quantity;
+  });
+  document.querySelector('.js-cart-quantity').innerText = totalItemsInCart;
+};
 
+const addedMessageTimeOutIds = {};
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
 
-    const {productId} = button.dataset;
-    const {productName} = button.dataset;
+    const {productId, productName} = button.dataset;
     
-    let matchingProduct;
-    cart.forEach((product) => {
-      if(product.productId === productId) {
-        matchingProduct = product;
-      }
-    });
-    const quantity = +document.querySelector(`.js-quantity-selector-${productId}`).value;
-    if(matchingProduct) {
-      matchingProduct.quantity += quantity;
-    }
-    else {
-      cart.push({
-        productId,
-        productName,
-        quantity
-      });
-    }
-    
-    let totalItemsInCart = 0;
-    cart.forEach((product) => {
-      totalItemsInCart += product.quantity;
-    });
-    document.querySelector('.js-cart-quantity').innerText = totalItemsInCart;
+    maintainingDuplicateItemQuantity(productId, productName);
+    showingTotalCartQuantity();
 
     const addedMessageDiv = document.querySelector(`.js-added-to-cart-${productId}`);
     addedMessageDiv.classList.add('added-to-cart-show');
