@@ -1,4 +1,4 @@
-export const cart = [{
+export const cart = JSON.parse(localStorage.getItem('cart')) || [{
   productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6', 
   quantity: 2
 }, 
@@ -7,7 +7,7 @@ export const cart = [{
   quantity: 10 
 }];
 
-export function maintainingDuplicateItemQuantity(productId) {
+export function addItemsToCart(productId) {
   let matchingProduct;
   cart.forEach((cartItem) => {
     if (cartItem.productId === productId) {
@@ -24,6 +24,7 @@ export function maintainingDuplicateItemQuantity(productId) {
       quantity
     });
   }
+  saveToCart();
   console.log(cart);
 }
 
@@ -33,4 +34,8 @@ export function showingTotalCartQuantity() {
     totalItemsInCart += cartItem.quantity;
   });
   document.querySelector('.js-return-to-home-link').innerText = `${totalItemsInCart} items`;
+}
+
+export function saveToCart() {
+  localStorage.setItem('cart', JSON.stringify(cart));
 }

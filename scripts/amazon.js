@@ -1,4 +1,4 @@
-import { cart, maintainingDuplicateItemQuantity } from "../data/cart.js";
+import { cart, addItemsToCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money-format.js";
 
@@ -70,13 +70,15 @@ function showingTotalCartQuantity() {
   document.querySelector('.js-cart-quantity').innerText = totalItemsInCart;
 };
 
+showingTotalCartQuantity();
+
 const addedMessageTimeOutIds = {};
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
 
     const {productId} = button.dataset;
     
-    maintainingDuplicateItemQuantity(productId);
+    addItemsToCart(productId);
     showingTotalCartQuantity();
 
     const addedMessageDiv = document.querySelector(`.js-added-to-cart-${productId}`);
