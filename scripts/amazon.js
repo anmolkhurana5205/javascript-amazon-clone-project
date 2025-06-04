@@ -4,7 +4,6 @@ import { formatCurrency } from "./utils/money-format.js";
 
 
 let productsHTML = '';
-
 products.forEach((product) => {
   productsHTML += `
     <div class="product-container">
@@ -62,14 +61,6 @@ products.forEach((product) => {
 });
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-function showingTotalCartQuantity() {
-  let totalItemsInCart = 0;
-  cart.forEach((product) => {
-    totalItemsInCart += product.quantity;
-  });
-  document.querySelector('.js-cart-quantity').innerText = totalItemsInCart;
-};
-
 showingTotalCartQuantity();
 
 const addedMessageTimeOutIds = {};
@@ -94,3 +85,12 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     addedMessageTimeOutIds[productId] = timeOutId;
   });
 });
+
+function showingTotalCartQuantity() {
+  let totalItemsInCart = 0;
+  cart.forEach((product) => {
+    totalItemsInCart += product.quantity;
+  });
+  document.querySelector('.js-cart-quantity').innerText = totalItemsInCart;
+};
+
