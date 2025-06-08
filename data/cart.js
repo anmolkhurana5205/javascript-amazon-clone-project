@@ -51,3 +51,13 @@ export function deleteCartItem(productId) {
   const index = cart.indexOf(matchingItem);
   cart.splice(index, 1);
 }
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+  let matchingProduct;
+  cart.forEach(product => {
+    if(product.productId === productId) {
+      matchingProduct = product;
+    }
+  });
+  matchingProduct.deliveryOptionId = deliveryOptionId;
+};
