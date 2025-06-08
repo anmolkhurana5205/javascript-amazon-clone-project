@@ -91,6 +91,8 @@ function showingTotalCartQuantity() {
   cart.forEach((product) => {
     totalItemsInCart += product.quantity;
   });
-  document.querySelector('.js-cart-quantity').innerText = totalItemsInCart;
+  if(totalItemsInCart !== 0 ) {
+    document.querySelector('.js-cart-quantity').innerText = totalItemsInCart;
+  }
 };
 

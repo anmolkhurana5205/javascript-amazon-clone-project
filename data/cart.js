@@ -14,11 +14,11 @@ export function addItemsToCart(productId) {
   else {
     cart.push({
       productId,
-      quantity
+      quantity,
+      deliveryOptionId : '1'
     });
   }
   saveToCart();
-  console.log(cart);
 }
 
 export function showingTotalCartQuantity() {
@@ -31,4 +31,23 @@ export function showingTotalCartQuantity() {
 
 export function saveToCart() {
   localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+export function updateQuantity(productId, newQuantity) {
+  cart.forEach((cartItem) => {
+    if (cartItem.productId === productId) {
+      cartItem.quantity = newQuantity;
+    }
+  });
+}
+
+export function deleteCartItem(productId) {
+  let matchingItem;
+  cart.forEach((cartItem) => {
+    if(cartItem.productId === productId) {
+      matchingItem = cartItem;
+    }
+  });
+  const index = cart.indexOf(matchingItem);
+  cart.splice(index, 1);
 }
