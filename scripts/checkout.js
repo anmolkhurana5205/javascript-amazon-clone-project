@@ -1,4 +1,4 @@
-import { cart, saveToCart, showingTotalCartQuantity, updateQuantity, deleteCartItem, updateDeliveryOption } from "../data/cart.js";
+import { cart, saveToCart, showingTotalCartQuantity, updateQuantity, deleteCartItem, updateDeliveryOption, countingTotalAmountWithoutTax } from "../data/cart.js";
 import { products } from "../data/products.js";
 import formatCurrency  from "./utils/money-format.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
@@ -6,6 +6,7 @@ import { deliveryOptions } from "../data/deliveryOptions.js"
 
 renderingCartItems();
 showingTotalCartQuantity();
+countingTotalAmountWithoutTax();
 
 function renderingCartItems() {
   let cartSummaryHtml = '';
@@ -19,6 +20,7 @@ function renderingCartItems() {
     });
 
     const { deliveryOptionId } = cartItem;
+
     let matchingDeliveryOption;
     deliveryOptions.forEach((deliveryOption) => {
       if(deliveryOptionId === deliveryOption.id) {
@@ -113,6 +115,7 @@ function renderingCartItems() {
   
       showingTotalCartQuantity();
       renderingCartItems();
+      countingTotalAmountWithoutTax();
     });
   });
   
@@ -140,12 +143,14 @@ function renderingCartItems() {
         saveToCart();
         showingTotalCartQuantity();
         renderingCartItems();
+        countingTotalAmountWithoutTax();
       }
       else {
         updateQuantity(productId, quantity);
         saveToCart();
         showingTotalCartQuantity();
         renderingCartItems();
+        countingTotalAmountWithoutTax();
       }
     });
   });

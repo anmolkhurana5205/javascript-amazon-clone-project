@@ -1,3 +1,6 @@
+import { products } from "../data/products.js";
+import formatCurrency  from "../scripts/utils/money-format.js";
+
 export const cart = JSON.parse(localStorage.getItem('cart')) || [];
 
 export function addItemsToCart(productId) {
@@ -27,6 +30,7 @@ export function showingTotalCartQuantity() {
     totalItemsInCart += cartItem.quantity;
   });
   document.querySelector('.js-return-to-home-link').innerText = `${totalItemsInCart} items`;
+  document.querySelector('.js-payment-summary-total-items').innerText = `Items (${totalItemsInCart}):`;
 }
 
 export function saveToCart() {
@@ -60,4 +64,19 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
     }
   });
   matchingProduct.deliveryOptionId = deliveryOptionId;
-};
+}
+
+export function countingTotalAmountWithoutTax() {
+  let totalAmountWithoutTax = 0;
+  cart.forEach((cartItem) => {
+    const { quantity, productId } = cartItem;
+    let matchingProduct;
+    products.forEach((product) => {
+      if(productId === product.id) {
+        matchingProduct = product;
+      }
+    });
+    totalAmountWithoutTax += matchingProduct.priceCents*quantity
+  });
+  document.querySelector('.js-total-amount-without-tax').innerText = `$${formatCurrency(totalAmountWithoutTax)}`;
+}
