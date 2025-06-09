@@ -1,5 +1,6 @@
 import { products } from "../data/products.js";
 import formatCurrency  from "../scripts/utils/money-format.js";
+import { deliveryOptions } from "./deliveryOptions.js"
 
 export const cart = JSON.parse(localStorage.getItem('cart')) || [];
 
@@ -66,17 +67,39 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
   matchingProduct.deliveryOptionId = deliveryOptionId;
 }
 
-export function countingTotalAmountWithoutTax() {
-  let totalAmountWithoutTax = 0;
+export function managingOrderSummary() {
+  let totalAmountWithoutTaxAndDelivery = 0;
+  let totalDeliveryCharge = 0;
+
   cart.forEach((cartItem) => {
-    const { quantity, productId } = cartItem;
+
+    const { quantity, productId, deliveryOptionId } = cartItem;
+    
     let matchingProduct;
     products.forEach((product) => {
       if(productId === product.id) {
         matchingProduct = product;
       }
     });
-    totalAmountWithoutTax += matchingProduct.priceCents*quantity
+    totalAmountWithoutTaxAndDelivery += matchingProduct.priceCents*quantity;
+
+    let matchingDeliveryOption;
+    deliveryOptions.forEach((deliveryOption) => {
+      if(deliveryOptionId === deliveryOption.id) {
+        matchingDeliveryOption = deliveryOption;
+      }
+    });
+    totalDeliveryCharge += matchingDeliveryOption.deliveryPriceCents;
+
   });
-  document.querySelector('.js-total-amount-without-tax').innerText = `$${formatCurrency(totalAmountWithoutTax)}`;
+
+  const totalAmountBeforeTax = totalAmountWithoutTaxAndDelivery + totalDeliveryCharge;
+  const tenPercentTax = totalAmountBeforeTax*0.1
+  const orderTotal = tenPercentTax + totalAmountBeforeTax;
+  
+  document.querySelector('.js-total-amount-without-tax').innerText = `$${formatCurrency(totalAmountWithoutTaxAndDelivery)}`;
+  document.querySelector('.js-total-delivery-charge').innerText = `$${formatCurrency(totalDeliveryCharge)}`;
+  document.querySelector('.js-total-amount-before-tax').innerText = `$${formatCurrency(totalAmountBeforeTax)}`;
+  document.querySelector('.js-ten-percent-tax').innerText = `$${formatCurrency(tenPercentTax)}`;
+  document.querySelector('.js-order-total').innerText = `$${formatCurrency(orderTotal)}`;
 }
