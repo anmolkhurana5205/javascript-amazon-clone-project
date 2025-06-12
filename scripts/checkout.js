@@ -30,7 +30,7 @@ function renderingCartItems() {
     const deliveryDate = dayjs().add(matchingDeliveryOption.deliveryDays, 'days').format('dddd, MMMM D');
 
     cartSummaryHtml += `
-    <div class="cart-item-container">
+    <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
       <div class="delivery-date">
         Delivery date: ${deliveryDate}
       </div>
@@ -112,9 +112,9 @@ function renderingCartItems() {
       const { productId } = dltLink.dataset;
       deleteCartItem(productId);
       saveToCart();
+      document.querySelector(`.js-cart-item-container-${productId}`).remove();
   
       showingTotalCartQuantity();
-      renderingCartItems();
       managingOrderSummary();
     });
   });
@@ -131,7 +131,7 @@ function renderingCartItems() {
   
   document.querySelectorAll(`.js-save-quantity`).forEach((saveLink) => {
     saveLink.addEventListener('click', () => {
-
+      
       const { productId } = saveLink.dataset;
       
       let quantity = +document.querySelector(`.js-quantity-input-${productId}`).value;
@@ -141,15 +141,21 @@ function renderingCartItems() {
       else if (quantity === 0) {
         deleteCartItem(productId);
         saveToCart();
+        document.querySelector(`.js-cart-item-container-${productId}`).remove();
         showingTotalCartQuantity();
-        renderingCartItems();
         managingOrderSummary();
       }
       else {
         updateQuantity(productId, quantity);
         saveToCart();
+        document.querySelector(`.js-quantity-label-${productId}`).value = quantity;
+        
+        document.querySelector(`.js-update-link-${productId}`).classList.remove('invisible');
+        document.querySelector(`.js-quantity-input-${productId}`).classList.add('invisible');
+        document.querySelector(`.js-save-quantity-${productId}`).classList.add('invisible');
+        document.querySelector(`.js-quantity-label-${productId}`).classList.remove('invisible');
+        
         showingTotalCartQuantity();
-        renderingCartItems();
         managingOrderSummary();
       }
     });

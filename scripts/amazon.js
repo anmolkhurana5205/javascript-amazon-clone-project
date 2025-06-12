@@ -52,7 +52,6 @@ products.forEach((product) => {
 
       <button 
         data-product-id = "${product.id}"
-        data-product-name = "${product.name}"
         class="add-to-cart-button button-primary js-add-to-cart">
         Add to Cart
       </button>
