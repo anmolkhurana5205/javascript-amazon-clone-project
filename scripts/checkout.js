@@ -63,50 +63,15 @@ function renderingCartItems() {
           </div>
         </div>
     
-        <div class="delivery-options">
-          <div class="delivery-options-title">
-            Choose a delivery option:
-          </div>
-          ${deliveryOptionsHTML(matchingProduct, cartItem)}
+        <div class="delivery-options js-delivery-options-${matchingProduct.id}">
+          ${deliveryOptionsHTML(cartItem)}
         </div>
       </div>
     </div>`;
   });
   document.querySelector('.js-order-summary').innerHTML = cartSummaryHtml;
 
-  function deliveryOptionsHTML(matchingProduct, cartItem) {
-    let deliveryHTML = ``;
-
-    deliveryOptions.forEach((deliveryOption) => {
-
-      const today = dayjs();
-      const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
-      const dateString = deliveryDate.format('dddd, MMMM D');
-      const priceString = deliveryOption.deliveryPriceCents === 0 ? 'FREE' : `$${formatCurrency(deliveryOption.deliveryPriceCents)} -`;
-      const isChecked = cartItem.deliveryOptionId === deliveryOption.id;
-
-      deliveryHTML += `
-        <div class="delivery-option js-delivery-option"
-        data-product-id="${matchingProduct.id}"
-        data-delivery-option-id="${deliveryOption.id}">
-          <input type="radio"
-            ${isChecked ? 'checked' : ''}
-            class="delivery-option-input"
-            name="delivery-option-${matchingProduct.id}">
-          <div>
-            <div class="delivery-option-date">
-              ${dateString}
-            </div>
-            <div class="delivery-option-price">
-              ${priceString} Shipping
-            </div>
-          </div>
-        </div>
-      `
-    });
-    return deliveryHTML;
-  }
-
+  
   document.querySelectorAll('.js-delete-link').forEach((dltLink) => {
     dltLink.addEventListener('click', () => {
       const { productId } = dltLink.dataset;
@@ -148,12 +113,12 @@ function renderingCartItems() {
       else {
         updateQuantity(productId, quantity);
         saveToCart();
-        document.querySelector(`.js-quantity-label-${productId}`).value = quantity;
         
         document.querySelector(`.js-update-link-${productId}`).classList.remove('invisible');
         document.querySelector(`.js-quantity-input-${productId}`).classList.add('invisible');
         document.querySelector(`.js-save-quantity-${productId}`).classList.add('invisible');
         document.querySelector(`.js-quantity-label-${productId}`).classList.remove('invisible');
+        document.querySelector(`.js-quantity-label-${productId}`).innerText = quantity;
         
         showingTotalCartQuantity();
         managingOrderSummary();
@@ -161,13 +126,60 @@ function renderingCartItems() {
     });
   });
 
+  onClickDeliveryOption();
+  
+}
+function onClickDeliveryOption() {
   document.querySelectorAll('.js-delivery-option').forEach((deliveryOption) => {
     deliveryOption.addEventListener('click', () => {
-      updateDeliveryOption(deliveryOption.dataset.productId, deliveryOption.dataset.deliveryOptionId);
+      const {productId, deliveryOptionId} = deliveryOption.dataset;
+      updateDeliveryOption(productId, deliveryOptionId);
       saveToCart();
-      renderingCartItems();
+      let matchingCartItem;
+      cart.forEach((cartItem) => {
+        if(productId === cartItem.productId) {
+          matchingCartItem = cartItem;
+        }
+      });
+  
+      document.querySelector(`.js-delivery-options-${productId}`).innerHTML = deliveryOptionsHTML(matchingCartItem);
+      onClickDeliveryOption();
       managingOrderSummary();
     });
   });
-  
+}
+function deliveryOptionsHTML(cartItem) {
+let deliveryHTML = ``;
+
+  deliveryOptions.forEach((deliveryOption) => {
+
+    const today = dayjs();
+    const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
+    const dateString = deliveryDate.format('dddd, MMMM D');
+    const priceString = deliveryOption.deliveryPriceCents === 0 ? 'FREE' : `$${formatCurrency(deliveryOption.deliveryPriceCents)} -`;
+
+    const isChecked = cartItem.deliveryOptionId === deliveryOption.id;
+
+    deliveryHTML += `
+      <div class="delivery-option js-delivery-option"
+      data-product-id="${cartItem.productId}"
+      data-delivery-option-id="${deliveryOption.id}">
+        <input type="radio"
+          ${isChecked ? 'checked' : ''}
+          class="delivery-option-input"
+          name="delivery-option-${cartItem.productId}">
+        <div>
+          <div class="delivery-option-date">
+            ${dateString}
+          </div>
+          <div class="delivery-option-price">
+            ${priceString} Shipping
+          </div>
+        </div>
+      </div>
+    `
+  });
+  return `<div class="delivery-options-title">
+          Choose a delivery option:
+        </div>` + deliveryHTML;
 }
