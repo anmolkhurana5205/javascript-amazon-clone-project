@@ -32,7 +32,7 @@ function renderingCartItems() {
     cartSummaryHtml += `
     <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
       <div class="delivery-date">
-        Delivery date: ${deliveryDate}
+        Delivery date: <span class="js-delivery-date-${matchingProduct.id}">${deliveryDate}</span>
       </div>
     
       <div class="cart-item-details-grid">
@@ -143,6 +143,14 @@ function onClickDeliveryOption() {
       });
   
       document.querySelector(`.js-delivery-options-${productId}`).innerHTML = deliveryOptionsHTML(matchingCartItem);
+
+      let matchingDeliveryOption;
+      deliveryOptions.forEach(dyOption => {
+        if(dyOption.id === deliveryOptionId) {
+          matchingDeliveryOption = dyOption;
+        }
+      })
+      document.querySelector(`.js-delivery-date-${productId}`).innerText = dayjs().add(matchingDeliveryOption.deliveryDays, 'days').format('dddd, MMMM D');
       onClickDeliveryOption();
       managingOrderSummary();
     });
