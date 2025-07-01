@@ -1,16 +1,11 @@
-import { products } from "../data/products.js";
+import { findingMatchingProduct } from "../data/products.js";
 import formatCurrency  from "../scripts/utils/money-format.js";
-import { deliveryOptions } from "./deliveryOptions.js"
+import { findingMatchingDeliveryOption } from "./deliveryOptions.js"
 
 export const cart = JSON.parse(localStorage.getItem('cart')) || [];
 
 export function addItemsToCart(productId) {
-  let matchingProduct;
-  cart.forEach((cartItem) => {
-    if (cartItem.productId === productId) {
-      matchingProduct = cartItem;
-    }
-  });
+  let matchingProduct = findingMatchingCartItem(productId);
   const quantity = +document.querySelector(`.js-quantity-selector-${productId}`).value;
   if (matchingProduct) {
     matchingProduct.quantity += quantity;
@@ -39,32 +34,19 @@ export function saveToCart() {
 }
 
 export function updateQuantity(productId, newQuantity) {
-  cart.forEach((cartItem) => {
-    if (cartItem.productId === productId) {
-      cartItem.quantity = newQuantity;
-    }
-  });
+  let matchingCartItem = findingMatchingCartItem(productId);
+  matchingCartItem.quantity = newQuantity;
 }
 
 export function deleteCartItem(productId) {
-  let matchingItem;
-  cart.forEach((cartItem) => {
-    if(cartItem.productId === productId) {
-      matchingItem = cartItem;
-    }
-  });
-  const index = cart.indexOf(matchingItem);
+  let matchingCartItem = findingMatchingCartItem(productId);
+  const index = cart.indexOf(matchingCartItem);
   cart.splice(index, 1);
 }
 
 export function updateDeliveryOption(productId, deliveryOptionId) {
-  let matchingProduct;
-  cart.forEach(product => {
-    if(product.productId === productId) {
-      matchingProduct = product;
-    }
-  });
-  matchingProduct.deliveryOptionId = deliveryOptionId;
+  let matchingCartItem = findingMatchingCartItem(productId);
+  matchingCartItem.deliveryOptionId = deliveryOptionId;
 }
 
 export function managingOrderSummary() {
@@ -75,20 +57,10 @@ export function managingOrderSummary() {
 
     const { quantity, productId, deliveryOptionId } = cartItem;
     
-    let matchingProduct;
-    products.forEach((product) => {
-      if(productId === product.id) {
-        matchingProduct = product;
-      }
-    });
+    let matchingProduct = findingMatchingProduct(productId);
     totalAmountWithoutTaxAndDelivery += matchingProduct.priceCents*quantity;
 
-    let matchingDeliveryOption;
-    deliveryOptions.forEach((deliveryOption) => {
-      if(deliveryOptionId === deliveryOption.id) {
-        matchingDeliveryOption = deliveryOption;
-      }
-    });
+    let matchingDeliveryOption = findingMatchingDeliveryOption(deliveryOptionId);
     totalDeliveryCharge += matchingDeliveryOption.deliveryPriceCents;
 
   });
@@ -102,4 +74,14 @@ export function managingOrderSummary() {
   document.querySelector('.js-total-amount-before-tax').innerText = `$${formatCurrency(totalAmountBeforeTax)}`;
   document.querySelector('.js-ten-percent-tax').innerText = `$${formatCurrency(tenPercentTax)}`;
   document.querySelector('.js-order-total').innerText = `$${formatCurrency(orderTotal)}`;
+}
+
+export function findingMatchingCartItem(productId) {
+  let matchingCartItem;
+  cart.forEach((cartItem) => {
+    if(productId === cartItem.productId) {
+      matchingCartItem = cartItem;
+    }
+  });
+  return matchingCartItem;
 }

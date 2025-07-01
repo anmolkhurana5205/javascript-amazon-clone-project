@@ -1,8 +1,8 @@
-import { cart, saveToCart, showingTotalCartQuantity, updateQuantity, deleteCartItem, updateDeliveryOption, managingOrderSummary } from "../data/cart.js";
-import { products } from "../data/products.js";
+import { cart, saveToCart, showingTotalCartQuantity, updateQuantity, deleteCartItem, updateDeliveryOption, managingOrderSummary, findingMatchingCartItem } from "../data/cart.js";
+import { findingMatchingProduct } from "../data/products.js";
 import formatCurrency  from "./utils/money-format.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
-import { deliveryOptions } from "../data/deliveryOptions.js"
+import { deliveryOptions, findingMatchingDeliveryOption } from "../data/deliveryOptions.js"
 
 renderingCartItems();
 showingTotalCartQuantity();
@@ -11,22 +11,11 @@ managingOrderSummary();
 function renderingCartItems() {
   let cartSummaryHtml = '';
   cart.forEach((cartItem) => {
-
-    let matchingProduct;
-    products.forEach((product) => {
-      if (cartItem.productId === product.id) {
-        matchingProduct = product;
-      }
-    });
-
-    const { deliveryOptionId } = cartItem;
-
-    let matchingDeliveryOption;
-    deliveryOptions.forEach((deliveryOption) => {
-      if(deliveryOptionId === deliveryOption.id) {
-        matchingDeliveryOption = deliveryOption;
-      }
-    });
+    const { deliveryOptionId, productId, quantity } = cartItem;
+    
+    let matchingProduct = findingMatchingProduct(productId);
+    let matchingDeliveryOption = findingMatchingDeliveryOption(deliveryOptionId);
+    
     const deliveryDate = dayjs().add(matchingDeliveryOption.deliveryDays, 'days').format('dddd, MMMM D');
 
     cartSummaryHtml += `
@@ -48,12 +37,12 @@ function renderingCartItems() {
           </div>
           <div class="product-quantity">
             <span>
-              Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${cartItem.quantity}</span>
+              Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${quantity}</span>
             </span>
             <span data-product-id="${matchingProduct.id}" class="update-quantity-link link-primary js-update-link js-update-link-${matchingProduct.id}">
               Update
             </span>
-            <input type="number" value="${cartItem.quantity}" class = "quantity-input js-quantity-input-${matchingProduct.id} invisible">
+            <input type="number" value="${quantity}" class = "quantity-input js-quantity-input-${matchingProduct.id} invisible">
             <span data-product-id="${matchingProduct.id}" class="save-quantity-link link-primary js-save-quantity js-save-quantity-${matchingProduct.id} invisible">
               Save
             </span>
@@ -99,11 +88,11 @@ function renderingCartItems() {
       
       const { productId } = saveLink.dataset;
       
-      let quantity = +document.querySelector(`.js-quantity-input-${productId}`).value;
-      if(quantity < 0) {
+      let newQuantity = +document.querySelector(`.js-quantity-input-${productId}`).value;
+      if(newQuantity < 0) {
         alert('Not a valid quantity');
       }
-      else if (quantity === 0) {
+      else if (newQuantity === 0) {
         deleteCartItem(productId);
         saveToCart();
         document.querySelector(`.js-cart-item-container-${productId}`).remove();
@@ -111,14 +100,14 @@ function renderingCartItems() {
         managingOrderSummary();
       }
       else {
-        updateQuantity(productId, quantity);
+        updateQuantity(productId, newQuantity);
         saveToCart();
         
         document.querySelector(`.js-update-link-${productId}`).classList.remove('invisible');
         document.querySelector(`.js-quantity-input-${productId}`).classList.add('invisible');
         document.querySelector(`.js-save-quantity-${productId}`).classList.add('invisible');
         document.querySelector(`.js-quantity-label-${productId}`).classList.remove('invisible');
-        document.querySelector(`.js-quantity-label-${productId}`).innerText = quantity;
+        document.querySelector(`.js-quantity-label-${productId}`).innerText = newQuantity;
         
         showingTotalCartQuantity();
         managingOrderSummary();
@@ -135,21 +124,11 @@ function onClickDeliveryOption() {
       const {productId, deliveryOptionId} = deliveryOption.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       saveToCart();
-      let matchingCartItem;
-      cart.forEach((cartItem) => {
-        if(productId === cartItem.productId) {
-          matchingCartItem = cartItem;
-        }
-      });
-  
+
+      let matchingCartItem = findingMatchingCartItem(productId);
       document.querySelector(`.js-delivery-options-${productId}`).innerHTML = deliveryOptionsHTML(matchingCartItem);
 
-      let matchingDeliveryOption;
-      deliveryOptions.forEach(dyOption => {
-        if(dyOption.id === deliveryOptionId) {
-          matchingDeliveryOption = dyOption;
-        }
-      })
+      let matchingDeliveryOption = findingMatchingDeliveryOption(deliveryOptionId);
       document.querySelector(`.js-delivery-date-${productId}`).innerText = dayjs().add(matchingDeliveryOption.deliveryDays, 'days').format('dddd, MMMM D');
       onClickDeliveryOption();
       managingOrderSummary();

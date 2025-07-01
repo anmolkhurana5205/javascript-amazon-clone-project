@@ -11,3 +11,13 @@ export const deliveryOptions = [{
   deliveryDays : 1, 
   deliveryPriceCents : 999
 }];
+
+export function findingMatchingDeliveryOption(deliveryOptionId) {
+  let matchingDeliveryOption;
+  deliveryOptions.forEach((deliveryOption) => {
+    if(deliveryOptionId === deliveryOption.id) {
+      matchingDeliveryOption = deliveryOption;
+    }
+  });
+  return matchingDeliveryOption;
+}
