@@ -2,7 +2,7 @@ import { cart, saveToCart, showingTotalCartQuantity, updateQuantity, deleteCartI
 import { findingMatchingProduct } from "../data/products.js";
 import formatCurrency  from "./utils/money-format.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
-import { deliveryOptions, findingMatchingDeliveryOption } from "../data/deliveryOptions.js"
+import { deliveryOptions, findingMatchingDeliveryOption, calculateDeliveryDate } from "../data/deliveryOptions.js"
 
 renderingCartItems();
 showingTotalCartQuantity();
@@ -15,8 +15,8 @@ function renderingCartItems() {
     
     let matchingProduct = findingMatchingProduct(productId);
     let matchingDeliveryOption = findingMatchingDeliveryOption(deliveryOptionId);
-    
-    const deliveryDate = dayjs().add(matchingDeliveryOption.deliveryDays, 'days').format('dddd, MMMM D');
+
+    const deliveryDate = calculateDeliveryDate(matchingDeliveryOption.deliveryDays);
 
     cartSummaryHtml += `
     <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
@@ -129,7 +129,7 @@ function onClickDeliveryOption() {
       document.querySelector(`.js-delivery-options-${productId}`).innerHTML = deliveryOptionsHTML(matchingCartItem);
 
       let matchingDeliveryOption = findingMatchingDeliveryOption(deliveryOptionId);
-      document.querySelector(`.js-delivery-date-${productId}`).innerText = dayjs().add(matchingDeliveryOption.deliveryDays, 'days').format('dddd, MMMM D');
+      document.querySelector(`.js-delivery-date-${productId}`).innerText = calculateDeliveryDate(matchingDeliveryOption.deliveryDays);
       onClickDeliveryOption();
       managingOrderSummary();
     });
@@ -140,9 +140,7 @@ let deliveryHTML = ``;
 
   deliveryOptions.forEach((deliveryOption) => {
 
-    const today = dayjs();
-    const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
-    const dateString = deliveryDate.format('dddd, MMMM D');
+    const dateString = calculateDeliveryDate(deliveryOption.deliveryDays);
     const priceString = deliveryOption.deliveryPriceCents === 0 ? 'FREE' : `$${formatCurrency(deliveryOption.deliveryPriceCents)} -`;
 
     const isChecked = cartItem.deliveryOptionId === deliveryOption.id;

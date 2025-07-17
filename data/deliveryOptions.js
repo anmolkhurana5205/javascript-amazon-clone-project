@@ -1,3 +1,5 @@
+import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
+
 export const deliveryOptions = [{
   id : '1',
   deliveryDays : 7,
@@ -20,4 +22,19 @@ export function findingMatchingDeliveryOption(deliveryOptionId) {
     }
   });
   return matchingDeliveryOption;
+}
+
+export function calculateDeliveryDate(days) {
+  const today = dayjs();
+  const deliveryDate = today.add(days, "days");
+  const deliveryDay = deliveryDate.format('dddd');
+  if (deliveryDay === "Saturday") {
+    return deliveryDate.add(2, "days").format('dddd, MMMM D');
+  }
+  else if (deliveryDay === "Sunday") {
+    return deliveryDate.add(1, "days").format('dddd, MMMM D');
+  }
+  else {
+    return deliveryDate.format('dddd, MMMM D');
+  }
 }
