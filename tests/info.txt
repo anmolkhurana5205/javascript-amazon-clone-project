@@ -1,0 +1,1 @@
+this folder is created for basic automatic testing which i already depreciate by adding a  advanced automatic testing framework named jasmine.

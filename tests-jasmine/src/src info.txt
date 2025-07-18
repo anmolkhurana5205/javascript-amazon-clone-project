@@ -1,0 +1,2 @@
+this src folder is not important but i am not deleting it because it somehow helps me to understand how everythings works in jasmine
+by the way this folder contains the code which is to be test which as same as money-format.js
