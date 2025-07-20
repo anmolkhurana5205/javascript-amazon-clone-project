@@ -1,2 +1,0 @@
-this spec folder is not important but i am not deleting it because it somehow helps me to understand how everythings works in jasmine
-by the way this folder contains the code of test which is same as money-format-test.js

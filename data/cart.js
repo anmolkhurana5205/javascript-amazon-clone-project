@@ -2,7 +2,14 @@ import { findingMatchingProduct } from "../data/products.js";
 import formatCurrency  from "../scripts/utils/money-format.js";
 import { findingMatchingDeliveryOption } from "./deliveryOptions.js"
 
-export const cart = JSON.parse(localStorage.getItem('cart')) || [];
+export let cart;
+
+loadFromStorage();
+// now the cart is initilizing at runtime which helps in testing the addItemsToCart button's functionality.
+
+export function loadFromStorage() {
+  cart = JSON.parse(localStorage.getItem('cart')) || [];
+}
 
 export function addItemsToCart(productId) {
   let matchingProduct = findingMatchingCartItem(productId);

@@ -1,4 +1,4 @@
-import formatCurrency from '../scripts/utils/money-format.js';
+import formatCurrency from '../../scripts/utils/money-format.js';
 
 // now we are going to create suite with the help of function present in jasmine framework.
 describe('Test Suite: format currency', () => {
@@ -17,5 +17,4 @@ describe('Test Suite: format currency', () => {
   it('converting greater than 0.5 cents into dollors', () => {
     expect(formatCurrency(2000.6)).toEqual('20.01');
   });
-}, );
-
+} );
