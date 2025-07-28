@@ -1,4 +1,4 @@
-import formatCurrency from '../scripts/utils/money-format.js';
+import formatCurrency from '../../scripts/utils/money-format.js';
 
 console.log('Test Suite: format currency');
 console.log(2095);
