@@ -47,13 +47,17 @@ export function updateQuantity(productId, newQuantity) {
 
 export function deleteCartItem(productId) {
   let matchingCartItem = findingMatchingCartItem(productId);
-  const index = cart.indexOf(matchingCartItem);
-  cart.splice(index, 1);
+  if (matchingCartItem) {
+    const index = cart.indexOf(matchingCartItem);
+    cart.splice(index, 1);
+  }
 }
 
 export function updateDeliveryOption(productId, deliveryOptionId) {
   let matchingCartItem = findingMatchingCartItem(productId);
-  matchingCartItem.deliveryOptionId = deliveryOptionId;
+  if((matchingCartItem) && ((deliveryOptionId === '1') || (deliveryOptionId === '2') || (deliveryOptionId === '3'))) {
+    matchingCartItem.deliveryOptionId = deliveryOptionId;
+  }
 }
 
 export function managingOrderSummary() {
