@@ -1,14 +1,14 @@
 class Cart {
   cartItems;
-  localStorageKey;
+  #localStorageKey;
 
   constructor(localStorageKey) {
-    this.localStorageKey = localStorageKey;
-    this.loadFromStorage();
+    this.#localStorageKey = localStorageKey;
+    this.#loadFromStorage();
   }
   
-  loadFromStorage() {
-    this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey)) || [];
+  #loadFromStorage() {
+    this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey)) || [];
   }
   
   addItemsToCart(productId) {
@@ -46,7 +46,7 @@ class Cart {
   }
 
   saveToCart() {
-    localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
   }
 
   updateQuantity(productId, newQuantity) {
@@ -103,6 +103,13 @@ class Cart {
 const cart = new Cart('cart-oop');
 const businessCart = new Cart('cart-business');
 // these both are the instance of the class Cart and we can check by the (object instanceof class)
+
+// while working on big project someone can easily write thing like this 
+// cart.localStorageKey = 'aaa';
+// now due to above thing our cart is started getting save in different localStorage
+// and this is a problem and to solve this problem we have to do something so that feilds and the behaviour of the class can only be accessed inside the class and not outside the class. 
+// for that we use '#' symbol.
+// now if someone will write : cart.#localStorageKey = 'aaa'; then this will show error.
 
 console.log(cart);
 console.log(businessCart);
