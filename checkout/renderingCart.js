@@ -2,7 +2,7 @@ import { cart, saveToCart, showingTotalCartQuantity, updateQuantity, deleteCartI
 import { findingMatchingProduct } from "../data/products.js";
 import formatCurrency  from "../scripts/utils/money-format.js";
 import { deliveryOptions, findingMatchingDeliveryOption, calculateDeliveryDate } from "../data/deliveryOptions.js";
-import '../data/cart-oop.js';
+import '../data/cart-class.js';
 
 export function renderingCartItems() {
   let cartSummaryHtml = '';
