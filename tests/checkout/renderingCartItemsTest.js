@@ -1,4 +1,4 @@
-import { renderingCartItems } from '../../checkout/renderingCart.js';
+import { renderingCartItems } from '../../scripts/checkout/renderingCart.js';
 import { loadFromStorage, cart } from "../../data/cart.js";
 
 describe('Test Suite: rendering cart items', () => {

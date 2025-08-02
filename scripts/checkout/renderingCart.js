@@ -1,8 +1,10 @@
-import { cart, saveToCart, showingTotalCartQuantity, updateQuantity, deleteCartItem, updateDeliveryOption, managingOrderSummary, findingMatchingCartItem } from "../data/cart.js";
-import { findingMatchingProduct } from "../data/products.js";
-import formatCurrency  from "../scripts/utils/money-format.js";
-import { deliveryOptions, findingMatchingDeliveryOption, calculateDeliveryDate } from "../data/deliveryOptions.js";
-import '../data/cart-class.js';
+import { cart, saveToCart, showingTotalCartQuantity, updateQuantity, deleteCartItem, updateDeliveryOption, managingOrderSummary, findingMatchingCartItem } from "../../data/cart.js";
+import { findingMatchingProduct } from "../../data/products.js";
+import formatCurrency  from "../utils/money-format.js";
+import { deliveryOptions, findingMatchingDeliveryOption, calculateDeliveryDate } from "../../data/deliveryOptions.js";
+// import '../data/cart-class.js'; 
+// import '../data/cart-oop.js'; 
+// we made cart-oop and cart-class for practise only.
 
 export function renderingCartItems() {
   let cartSummaryHtml = '';
@@ -29,7 +31,7 @@ export function renderingCartItems() {
             ${matchingProduct.name}
           </div>
           <div class="product-price js-product-price-${matchingProduct.id}">
-            $${formatCurrency(matchingProduct.priceCents)}
+            ${matchingProduct.getPrice()}
           </div>
           <div class="product-quantity js-product-quantity-${matchingProduct.id}">
             <span>

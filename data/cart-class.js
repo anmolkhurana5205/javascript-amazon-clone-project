@@ -109,7 +109,7 @@ const businessCart = new Cart('cart-business');
 // now due to above thing our cart is started getting save in different localStorage
 // and this is a problem and to solve this problem we have to do something so that feilds and the behaviour of the class can only be accessed inside the class and not outside the class. 
 // for that we use '#' symbol.
-// now if someone will write : cart.#localStorageKey = 'aaa'; then this will show error.
+// now if someone will write : cart.#localStorageKey = 'aaa'; then this will show error as you are trying to change the private property.
 
 console.log(cart);
 console.log(businessCart);
