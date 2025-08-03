@@ -114,3 +114,87 @@ const businessCart = new Cart('cart-business');
 console.log(cart);
 console.log(businessCart);
 console.log(businessCart instanceof Cart);
+
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toDateString());
+console.log(date.toLocaleTimeString());
+*/
+// exploring the built-in class (Date)
+
+/*
+inside module this = undefined
+other this = window
+*/
+// using 'this' outside the object
+
+/*
+const object1 = {
+  a: 2,
+  b: this.a
+}
+console.log(object1);
+*/
+// in the above snippet we are try to use the 'this' keyword while defining the object. that's why it will not work.
+
+/*
+function logThis() {
+  console.log(this);
+}
+logThis();
+// here 'this' try to hold the outer scope of function which is nothing in module so it has undefined value.
+// output : undefined
+logThis.call('hello');
+// output : hello
+*/
+// in the above snippet we are try to use the 'this' keyword inside the fuction
+// when we use .call() then 'this' becomes the extra new parameter in the start of the parameter list.
+
+/*
+const object = {
+  method: () => {
+    console.log(this);
+    // output : undefined 
+    // here 'this' holds the object which is outside the block in which method is placed.
+  },
+  method1: function() {
+    console.log(this);
+    // output : object
+    // here 'this' holds the object which is outside the method1 which is 'object'.
+    [1, 2, 3].forEach(function() {
+      console.log(this);
+      // output :
+      // undefined
+      // undefined
+      // undefined
+      // now here 'this' is inside the normal funtion (function ()) so it holds object outside the function but there is no object that's why it shows undefined.
+    });
+    [1, 2, 3].forEach(() => {
+      console.log(this);
+      // output :
+      // object
+      // object
+      // object
+      // now here 'this' is inside the arrow funtion so it holds object outside the block in which function is defined which is 'object' that's why it shows object.
+    });
+  },
+}
+object.method1();
+*/
+// arrow function doesn't change the value of 'this', it keeps the value same as outside the block (where the arrow function was created), not where it is called from.
+
+/*
+const obj = {
+  name: 'anmol',
+  greet: function() {
+    console.log(this.name);
+  }
+}
+obj.greet();
+// output : anmol
+const greetfn = obj.greet;
+greetfn();
+*/
+// error message : Uncaught TypeError: Cannot read properties of undefined (reading 'name')
+// but when i did the above thing method became the normal function which is not called by any object so this became undefined and we can't read the property (name) of undefined that's why this message is displaying.
