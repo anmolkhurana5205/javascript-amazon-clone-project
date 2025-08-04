@@ -3,7 +3,8 @@ import { findingMatchingProduct } from "../../data/products.js";
 import formatCurrency  from "../utils/money-format.js";
 import { deliveryOptions, findingMatchingDeliveryOption, calculateDeliveryDate } from "../../data/deliveryOptions.js";
 // import '../../data/cart-class.js'; 
-// import '../data/cart-oop.js'; 
+// import '../../data/cart-oop.js'; 
+// import '../../data/car.js';
 // we made cart-oop and cart-class for practise only.
 
 export function renderingCartItems() {
