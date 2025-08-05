@@ -1,7 +1,10 @@
 import { showingTotalCartQuantity, managingOrderSummary } from "../data/cart.js";
 import { renderingCartItems } from "./checkout/renderingCart.js";
+import { loadProducts } from "../data/products.js";
 
-renderingCartItems();
-showingTotalCartQuantity();
-managingOrderSummary();
+loadProducts(() => {
+  renderingCartItems();
+  showingTotalCartQuantity();
+  managingOrderSummary();
+});
 
