@@ -105,6 +105,35 @@ console.log(tshirt);
 
 export let products = [];
 
+export function loadProductsFetch() {
+  const promise = fetch(
+    'https://supersimplebackend.dev/products'
+  ).then((response) => {
+    return response.json();
+  }).then((productsData) => {
+  // console.log(productsData);
+    products = productsData.map((productDetails) => {
+      if (productDetails.type === 'clothing') {
+        return new Clothing(productDetails);
+      }
+      else if(productDetails.type === 'appliances') {
+        return new Appliance(productDetails);
+      }
+      return new Product(productDetails);
+    });
+    console.log('load products fetch');
+  });
+
+  return promise;
+}
+/*
+loadProductsFetch().then(() => {
+  console.log('next step');
+});
+*/
+// fetch() it by default sends a GET request.
+// for response 'fetch' uses promise, so we can use '.then'. And we get the response in the parameter of call back function in '.then((...here...) => {})'
+
 export function loadProducts(fun) {
   const xhr = new XMLHttpRequest();
 
@@ -124,6 +153,7 @@ export function loadProducts(fun) {
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 }
+// now we don't use this above function instead we have advanced version which has fetch.
 
 /*
 export const products = [

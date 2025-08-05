@@ -1,15 +1,10 @@
-import { showingTotalCartQuantity, managingOrderSummary } from "../data/cart.js";
+import { showingTotalCartQuantity, managingOrderSummary, loadCart } from "../data/cart.js";
 import { renderingCartItems } from "./checkout/renderingCart.js";
-import { loadProducts } from "../data/products.js";
-import { loadCart } from "../data/cart.js";
+import { loadProducts, loadProductsFetch } from "../data/products.js";
 
 // to run multiple promises at the same time (no order)
 Promise.all([
-  new Promise((resolve) => {
-    loadProducts(() => {
-      resolve();
-    });
-  }),
+  loadProductsFetch(),
   new Promise((resolve) => {
     loadCart(() => {
       resolve();

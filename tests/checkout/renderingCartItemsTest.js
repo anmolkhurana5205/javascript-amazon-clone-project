@@ -1,11 +1,13 @@
 import { renderingCartItems } from '../../scripts/checkout/renderingCart.js';
 import { loadFromStorage, cart } from "../../data/cart.js";
-import { loadProducts } from '../../data/products.js';
+import { loadProducts, loadProductsFetch } from '../../data/products.js';
 
 describe('Test Suite: rendering cart items', () => {
 
   beforeAll((done) => {
-    loadProducts(done);
+    loadProductsFetch().then(() => {
+      done();
+    });
   })
 
   beforeEach(() => {
