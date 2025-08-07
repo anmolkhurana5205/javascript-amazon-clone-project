@@ -11,11 +11,11 @@
   - Learned how to handle asynchronous code using both techniques
   - Faced real-world challenges and solved them during implementation
 - 🧱 **Modular JavaScript (ES Modules)**  
-  Clean, separated logic using proper module structure
+  - Clean, separated logic using proper module structure
 - 👨‍💻 **OOP Concepts Applied**  
-  Implemented parts of the core logic using **Object-Oriented Programming principles**
+  - Implemented parts of the core logic using **Object-Oriented Programming principles**
 - 📅 **Day.js Library**  
-  Used this lightweight date library to manage and format date-related data
+  - Used this lightweight date library to manage and format date-related data
 
 ---
 
