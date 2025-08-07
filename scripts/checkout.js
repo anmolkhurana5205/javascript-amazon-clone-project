@@ -28,8 +28,8 @@ async function loadPage() {
   }
 
   renderingCartItems();
-  showingTotalCartQuantity();
   managingOrderSummary();
+  showingTotalCartQuantity();
 }
 loadPage();
 // for error handling in async await put the code which can cause trouble in try/catch block. by the way i already handle the error in loadProductsFetch() function so if any occur it get caught there only.

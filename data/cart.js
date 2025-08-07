@@ -79,12 +79,58 @@ export function managingOrderSummary() {
   const totalAmountBeforeTax = totalAmountWithoutTaxAndDelivery + totalDeliveryCharge;
   const tenPercentTax = totalAmountBeforeTax*0.1
   const orderTotal = tenPercentTax + totalAmountBeforeTax;
+
+  const paymentSummaryHtml = `
+    <div class="payment-summary-title">
+      Order Summary
+    </div>
+
+    <div class="payment-summary-row">
+      <div class="js-payment-summary-total-items"></div>
+      <div class="payment-summary-money js-total-amount-without-tax">
+        $${formatCurrency(totalAmountWithoutTaxAndDelivery)}
+      </div>
+    </div>
+
+    <div class="payment-summary-row">
+      <div>Shipping &amp; handling:</div>
+      <div class="payment-summary-money js-total-delivery-charge">
+        $${formatCurrency(totalDeliveryCharge)}
+      </div>
+    </div>
+
+    <div class="payment-summary-row subtotal-row">
+      <div>Total before tax:</div>
+      <div class="payment-summary-money js-total-amount-before-tax">
+        $${formatCurrency(totalAmountBeforeTax)}
+      </div>
+    </div>
+
+    <div class="payment-summary-row">
+      <div>Estimated tax (10%):</div>
+      <div class="payment-summary-money js-ten-percent-tax">
+        $${formatCurrency(tenPercentTax)}
+      </div>
+    </div>
+
+    <div class="payment-summary-row total-row">
+      <div>Order total:</div>
+      <div class="payment-summary-money js-order-total">
+        $${formatCurrency(orderTotal)}
+      </div>
+    </div>
+
+    <button class="place-order-button button-primary">
+      Place your order
+    </button>
+  `;
+  document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHtml;
   
-  document.querySelector('.js-total-amount-without-tax').innerText = `$${formatCurrency(totalAmountWithoutTaxAndDelivery)}`;
-  document.querySelector('.js-total-delivery-charge').innerText = `$${formatCurrency(totalDeliveryCharge)}`;
-  document.querySelector('.js-total-amount-before-tax').innerText = `$${formatCurrency(totalAmountBeforeTax)}`;
-  document.querySelector('.js-ten-percent-tax').innerText = `$${formatCurrency(tenPercentTax)}`;
-  document.querySelector('.js-order-total').innerText = `$${formatCurrency(orderTotal)}`;
+  // document.querySelector('.js-total-amount-without-tax').innerText = `$${formatCurrency(totalAmountWithoutTaxAndDelivery)}`;
+  // document.querySelector('.js-total-delivery-charge').innerText = `$${formatCurrency(totalDeliveryCharge)}`;
+  // document.querySelector('.js-total-amount-before-tax').innerText = `$${formatCurrency(totalAmountBeforeTax)}`;
+  // document.querySelector('.js-ten-percent-tax').innerText = `$${formatCurrency(tenPercentTax)}`;
+  // document.querySelector('.js-order-total').innerText = `$${formatCurrency(orderTotal)}`;
 }
 
 export function findingMatchingCartItem(productId) {
