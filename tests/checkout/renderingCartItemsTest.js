@@ -52,6 +52,7 @@ describe('Test Suite: rendering cart items', () => {
     <div class = "js-total-amount-before-tax"></div>
     <div class = "js-ten-percent-tax"></div>
     <div class = "js-order-total"></div>
+    <div class = "js-payment-summary"></div>
     `;
 
     loadFromStorage();
@@ -76,10 +77,9 @@ describe('Test Suite: rendering cart items', () => {
     document.querySelector('.js-test-container').innerHTML = `
     <div class = "js-order-summary"></div>
     <div class = "js-total-amount-without-tax"></div>
-    <div class = "js-total-delivery-charge"></div>
-    <div class = "js-total-amount-before-tax"></div>
     <div class = "js-ten-percent-tax"></div>
     <div class = "js-order-total"></div>
+    <div class = "js-payment-summary"></div>
     `;
 
     loadFromStorage();

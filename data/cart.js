@@ -1,6 +1,7 @@
 import { findingMatchingProduct } from "../data/products.js";
 import formatCurrency  from "../scripts/utils/money-format.js";
 import { findingMatchingDeliveryOption } from "./deliveryOptions.js"
+import { addOrder } from "./orders.js";
 
 export let cart;
 
@@ -120,7 +121,7 @@ export function managingOrderSummary() {
       </div>
     </div>
 
-    <button class="place-order-button button-primary">
+    <button class="place-order-button button-primary js-place-order-button">
       Place your order
     </button>
   `;
@@ -131,6 +132,29 @@ export function managingOrderSummary() {
   // document.querySelector('.js-total-amount-before-tax').innerText = `$${formatCurrency(totalAmountBeforeTax)}`;
   // document.querySelector('.js-ten-percent-tax').innerText = `$${formatCurrency(tenPercentTax)}`;
   // document.querySelector('.js-order-total').innerText = `$${formatCurrency(orderTotal)}`;
+
+  document.querySelector('.js-place-order-button').addEventListener('click', async () => {
+    try {
+      const response = await fetch('https://supersimplebackend.dev/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          cart: cart
+        })
+      })
+  
+      const order = await response.json();
+
+      // console.log(order);
+      addOrder(order);
+    } catch (error) {
+      console.log('Unexpected error. Please try again');
+      console.log(error);
+    }
+    window.location.href = 'orders.html';
+  });
 }
 
 export function findingMatchingCartItem(productId) {
