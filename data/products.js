@@ -122,6 +122,8 @@ export function loadProductsFetch() {
       return new Product(productDetails);
     });
     console.log('load products fetch');
+  }).catch((error) => {
+    console.log('Unexpected error. Please try again');
   });
 
   return promise;
@@ -149,6 +151,11 @@ export function loadProducts(fun) {
     });
     console.log('load products');
     fun();
+  });
+
+  xhr.addEventListener('error', (error) => {
+    console.log('Unexpected error. Please try again');
+    console.log(error);
   });
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
