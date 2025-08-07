@@ -4,10 +4,8 @@ import { loadProducts, loadProductsFetch } from '../../data/products.js';
 
 describe('Test Suite: rendering cart items', () => {
 
-  beforeAll((done) => {
-    loadProductsFetch().then(() => {
-      done();
-    });
+  beforeAll(async () => {
+    await loadProductsFetch();
   })
 
   beforeEach(() => {

@@ -1,26 +1,35 @@
-import { showingTotalCartQuantity, managingOrderSummary, loadCart } from "../data/cart.js";
+import { showingTotalCartQuantity, managingOrderSummary, loadCart, loadCartFetch } from "../data/cart.js";
 import { renderingCartItems } from "./checkout/renderingCart.js";
 import { loadProducts, loadProductsFetch } from "../data/products.js";
 
 async function loadPage() {
   try {
 
+    /*await Promise.all([
+      loadProductsFetch(),
+      loadCartFetch()
+    ])*/
+    // can write in this way also.
+
     // throw 'error1';
     // we can give any type of error. for now we throw error with string
 
     await loadProductsFetch();
   
-    await new Promise((resolve, reject) => {
-      // throw 'error2';
-      // this error is synchronous error.
-      // this can be caught by '.catch' after promise (note but this promise is in await so error is caught by try and catch)
-      loadCart(() => {
-        resolve();
-        // reject();
-        // this is one of a kind of asynchronous error and asynchronous errors can only be handle by reject() manually and caught by .catch().
+    // await new Promise((resolve, reject) => {
+    //   // throw 'error2';
+    //   // this error is synchronous error.
+    //   // this can be caught by '.catch' after promise (note but this promise is in await so error is caught by try and catch)
+    //   loadCart(() => {
+    //     resolve();
+    //     // reject();
+    //     // this is one of a kind of asynchronous error and asynchronous errors can only be handle by reject() manually and caught by .catch().
 
-      });
-    });
+    //   });
+    // });
+
+    await loadCartFetch();
+
   }
   catch(error) {
     console.log('Unexpected error. Please try again');
