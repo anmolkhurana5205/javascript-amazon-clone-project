@@ -2,6 +2,36 @@ import { showingTotalCartQuantity, managingOrderSummary, loadCart } from "../dat
 import { renderingCartItems } from "./checkout/renderingCart.js";
 import { loadProducts, loadProductsFetch } from "../data/products.js";
 
+async function loadPage() {
+  await loadProductsFetch();
+
+  await new Promise((resolve) => {
+    loadCart(() => {
+      resolve();
+    });
+  });
+
+  renderingCartItems();
+  showingTotalCartQuantity();
+  managingOrderSummary();
+}
+loadPage();
+
+/*
+async function loadPage() {
+  console.log('load page');
+  return 'value1';
+}
+this will be equals to 
+function loadPage() {
+  return new Promise( (resolve) => {
+    console.log('load page');
+    resolve('value1');
+  });
+}
+*/
+
+/*
 // to run multiple promises at the same time (no order)
 Promise.all([
   loadProductsFetch(),
@@ -15,7 +45,8 @@ Promise.all([
   showingTotalCartQuantity();
   managingOrderSummary();
 });
-// in promise.all values given as arguements to all the resolves will become the parameter of then as a list.
+*/
+// in promise.all values given as arguements to all the resolves will become the parameter of 'then' as a list.
 
 /*
 new Promise((resolve) => {
